@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DMS Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f4f6f9;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            height: 70px;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .auth-buttons a {
+            margin-left: 15px;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .login-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .signup-btn {
+            background: white;
+            color: #c33764;
+        }
+
+        .signup-btn:hover {
+            background: #f1f1f1;
+        }
+
+        /* ===== MAIN DASHBOARD ===== */
+        .dashboard {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: calc(100vh - 70px);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 50px;
+            width: 520px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-card h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .dashboard-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <h1>DMS Dashboard</h1>
+
+    <div class="auth-buttons">
+        <a href="{% url 'documents:login' %}" class="login-btn">Login</a>
+        <a href="{% url 'documents:signup' %}" class="signup-btn">Sign Up</a>
+    </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="dashboard">
+    <div class="dashboard-card">
+        <h2>Document Management System</h2>
+        <p>
+            Securely upload, manage, and access documents with
+            role-based permissions and a modern dashboard experience.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

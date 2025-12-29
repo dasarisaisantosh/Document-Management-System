@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'JetBrains Mono', monospace; }
+
+body{ min-height:100vh; background:#0b0f1a; color:#e5e7eb; padding:20px; }
+
+header{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h2 { color:#fff; }
+
+.header-buttons a{
+    text-decoration:none;
+    color:#fff;
+    background:#6c63ff;
+    padding:10px 15px;
+    border-radius:8px;
+    margin-left:10px;
+    transition:0.2s;
+}
+
+.header-buttons a:hover{ background:#574fd6; }
+
+.dashboard{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card{
+    background:#0f172a;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.3);
+    display:flex;
+    flex-direction:column;
+    transition: transform 0.2s;
+}
+
+.card:hover{ transform: translateY(-5px); }
+
+.card h3{
+    margin-bottom: 8px;
+    font-size:18px;
+    color:#fff;
+}
+
+.card p{
+    flex-grow:1;
+    color:#ccc;
+    margin-bottom:12px;
+    font-size:14px;
+}
+
+.card .users{
+    font-size:13px;
+    color:#94a3b8;
+    margin-bottom:10px;
+}
+
+.card-actions{
+    display:flex;
+    gap:10px;
+}
+
+.card-actions a,
+.card-actions form button{
+    flex:1;
+    padding:10px;
+    border-radius:6px;
+    text-align:center;
+    font-size:14px;
+    cursor:pointer;
+    border:none;
+    color:#fff;
+    transition:0.2s;
+}
+
+.view-btn{ background:#4CAF50; text-decoration:none; }
+.view-btn:hover{ background:#3c9141; }
+
+.delete-btn{ background:#ff4c4c; }
+.delete-btn:hover{ background:#cc0000; }
+
+.edit-btn{ background:#38bdf8; }
+.edit-btn:hover{ background:#0ea5e9; }
+
+.no-docs{
+    color:#888;
+    font-size:16px;
+    grid-column:1/-1;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>Admin Dashboard</h2>
+    <div class="header-buttons">
+        <a href="{% url 'documents:upload_document' %}">Upload</a>
+        <a href="{% url 'documents:logout' %}">Logout</a>
+    </div>
+</header>
+
+<div class="dashboard">
+    {% if documents %}
+        {% for document in documents %}
+            <div class="card">
+                <h3>{{ document.title }}</h3>
+                <p>{{ document.description }}</p>
+
+                <!-- Users with access -->
+                <div class="users">
+                    <strong>Allowed Users:</strong>
+                    {% if document.allowed_users.all %}
+                        {{ document.allowed_users.all|join:", " }}
+                    {% else %}
+                        All Users
+                    {% endif %}
+                </div>
+
+                <div class="card-actions">
+                    <!-- View -->
+                    <a href="{{ document.file.url }}" target="_blank" class="view-btn">View</a>
+
+                    <!-- Edit -->
+                    <a href="{% url 'documents:edit_document' document.id %}" class="edit-btn">Edit</a>
+
+                    <!-- Delete -->
+                    <form method="post" action="{% url 'documents:delete_document' document.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to delete this document?');">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-docs">No documents uploaded yet.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

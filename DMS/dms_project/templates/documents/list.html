@@ -1,0 +1,10 @@
+<a href="/upload/">Upload</a> | <a href="/logout/">Logout</a>
+<ul>
+{% for d in documents %}
+  <li>
+    {{ d.title }}
+    <a href="/download/{{ d.id }}/">Download</a>
+    <a href="/delete/{{ d.id }}/">Delete</a>
+  </li>
+{% endfor %}
+</ul>

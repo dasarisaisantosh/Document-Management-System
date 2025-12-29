@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Document Management System</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'JetBrains Mono', monospace;
+}
+
+body{
+    min-height:100vh;
+    background:#0b0f1a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#e5e7eb;
+}
+
+.terminal{
+    width:460px;
+    padding:40px;
+    border-radius:12px;
+    background:#0f172a;
+    border:1px solid #1e293b;
+    box-shadow:0 40px 80px rgba(0,0,0,0.7);
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#22c55e;
+}
+
+.header h1{
+    font-size:22px;
+    font-weight:600;
+    color:#38bdf8;
+}
+
+.subheader{
+    text-align:center;
+    font-size:14px;
+    color:#94a3b8;
+    margin-bottom:20px;
+}
+
+.prompt{
+    font-size:14px;
+    color:#94a3b8;
+    margin-bottom:20px;
+}
+
+.field{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.field input{
+    width:100%;
+    padding:14px 14px;
+    border-radius:6px;
+    border:1px solid #1e293b;
+    background:#020617;
+    color:#e5e7eb;
+    font-size:14px;
+}
+
+.field label{
+    position:absolute;
+    top:50%;
+    left:14px;
+    transform:translateY(-50%);
+    font-size:13px;
+    color:#94a3b8;
+    pointer-events:none;
+    transition:0.2s;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label{
+    top:-6px;
+    left:10px;
+    font-size:12px;
+    background:#0f172a;
+    padding:0 6px;
+    color:#38bdf8;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:6px;
+    background:#38bdf8;
+    color:#0b0f1a;
+    font-size:15px;
+    font-weight:500;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+button:hover{
+    background:#0ea5e9;
+    transform:translateY(-2px);
+}
+
+.extras{
+    margin-top:18px;
+    text-align:center;
+    font-size:13px;
+    color:#94a3b8;
+}
+
+.extras a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+.extras a:hover{text-decoration:underline;}
+
+.error{
+    background: rgba(255,0,0,0.15);
+    border:1px solid rgba(255,0,0,0.4);
+    padding:10px;
+    border-radius:6px;
+    font-size:14px;
+    margin-bottom:15px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+    <div class="header">
+        <div class="dot"></div>
+        <h1>Document Management System</h1>
+    </div>
+
+    <div class="subheader">DMS Access Terminal</div>
+
+    <div class="prompt">Enter your credentials to initialize secure document access.</div>
+
+    {% if form.errors %}
+        <div class="error">Invalid username or password</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="field">
+            <input type="text" name="username" required placeholder=" ">
+            <label>Username</label>
+        </div>
+        <div class="field">
+            <input type="password" name="password" required placeholder=" ">
+            <label>Password</label>
+        </div>
+        <button type="submit">Authenticate</button>
+    </form>
+
+    <div class="extras">
+        New user? <a href="{% url 'documents:signup' %}">Provision identity</a>
+    </div>
+</div>
+
+</body>
+</html>

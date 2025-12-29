@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Access Provisioning</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'JetBrains Mono', monospace;
+}
+
+body{
+    min-height:100vh;
+    background:#0b0f1a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#e5e7eb;
+}
+
+
+.terminal{
+    width:520px;
+    padding:40px;
+    background:#0f172a;
+    border:1px solid #1e293b;
+    border-radius:12px;
+    box-shadow:0 40px 80px rgba(0,0,0,0.7);
+}
+
+
+.header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:26px;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#22c55e;
+}
+
+.header h1{
+    font-size:18px;
+    font-weight:500;
+}
+
+
+.prompt{
+    font-size:14px;
+    color:#94a3b8;
+    margin-bottom:18px;
+}
+
+
+form p{
+    margin-bottom:16px;
+}
+
+label{
+    display:block;
+    font-size:13px;
+    margin-bottom:6px;
+    color:#cbd5f5;
+}
+
+input{
+    width:100%;
+    background:#020617;
+    border:1px solid #1e293b;
+    color:#e5e7eb;
+    padding:12px;
+    border-radius:6px;
+    font-size:14px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#38bdf8;
+}
+
+
+button{
+    width:100%;
+    margin-top:10px;
+    padding:13px;
+    background:#38bdf8;
+    color:#020617;
+    border:none;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+
+.footer{
+    margin-top:22px;
+    font-size:13px;
+    color:#94a3b8;
+    text-align:center;
+}
+
+.footer a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+    <div class="header">
+        <div class="dot"></div>
+        <h1>Access Provisioning Console</h1>
+    </div>
+
+    <div class="prompt">
+        Initialize a new identity to gain secure system access.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Provision Identity</button>
+    </form>
+
+    <div class="footer">
+        Existing identity?
+        <a href="{% url 'documents:login' %}">Authenticate</a>
+    </div>
+</div>
+
+</body>
+</html>

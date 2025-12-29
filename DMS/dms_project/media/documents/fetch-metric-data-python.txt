@@ -1,0 +1,76 @@
+import requests
+import pandas as pd
+from datetime import datetime
+
+# -------------------------------
+#  CONFIGURATION (You must edit these)
+# -------------------------------
+
+GRAFANA_URL = "https://your-grafana-url"             # e.g. https://grafana.company.com
+API_KEY = "YOUR_GRAFANA_API_KEY"                     # Create in Grafana → API Keys
+DATASOURCE_UID = "YOUR_DATASOURCE_UID"               # Found in Grafana → Connections → Data sources
+OUTPUT_EXCEL = "grafana_metrics.xlsx"
+
+# Prometheus example query
+PROM_QUERY = "up"
+
+# Time range (example: Jan 1 2025 to Jan 2 2025)
+FROM = int(datetime(2025, 1, 1).timestamp() * 1000)  # convert to milliseconds
+TO = int(datetime(2025, 1, 2).timestamp() * 1000)
+
+
+# -------------------------------
+#  BUILD REQUEST BODY FOR GRAFANA
+# -------------------------------
+query_body = {
+    "queries": [
+        {
+            "refId": "A",                              # identifier for this query
+            "datasource": {"uid": DATASOURCE_UID},     # which datasource to query
+            "expr": PROM_QUERY,                        # PromQL query
+            "intervalMs": 60000,                       # Grafana’s resolution
+            "maxDataPoints": 2000                      # number of points to return
+        }
+    ],
+    "from": FROM,                                      # time range start
+    "to": TO                                           # time range end
+}
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json"
+}
+
+# -------------------------------
+#  SEND REQUEST TO GRAFANA API
+# -------------------------------
+url = f"{GRAFANA_URL}/api/ds/query"
+response = requests.post(url, headers=headers, json=query_body)
+
+if response.status_code != 200:
+    print("Error:", response.text)
+    exit()
+
+data = response.json()
+
+
+# -------------------------------
+#  PARSE GRAFANA'S RESPONSE
+# -------------------------------
+frame = data["results"]["A"]["frames"][0]
+timestamps = frame["data"]["values"][0]               # first array is timestamps
+values = frame["data"]["values"][1]                   # second array is metric values
+
+df = pd.DataFrame({
+    "timestamp": pd.to_datetime(timestamps, unit="ms"),
+    "value": values
+})
+
+
+# -------------------------------
+#  SAVE TO EXCEL
+# -------------------------------
+df.to_excel(OUTPUT_EXCEL, index=False)
+
+print(f"Data exported to {OUTPUT_EXCEL}")
+print(df.head())
